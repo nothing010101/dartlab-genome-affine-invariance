@@ -1,0 +1,28 @@
+== Sweep 1: offset C~1e9, spread = 3s ==
+       s  dyn.range  policy_err      lower-v      upper-v          gap valid
+   1e+00   3.33e+08   8.565e-08   -1.331e-02    2.390e-02    3.720e-02 True
+   1e-02   3.33e+10   1.288e-05   -1.326e-04    2.390e-04    3.716e-04 True
+   1e-04   3.33e+12   7.198e-04   -1.699e-06    2.712e-06    4.411e-06 True
+   1e-05   3.33e+13   3.780e-04    0.000e+00    4.768e-07    4.768e-07 True
+   1e-06   3.36e+14   5.688e-03    3.504e-07    5.888e-07    2.384e-07 False
+   3e-07   1.05e+15   2.535e-02    2.167e-07    9.753e-08    0.000e+00 False
+   1e-07   2.80e+15   2.739e-01    2.980e-08    2.980e-08    0.000e+00 False
+
+== Sweep 2: 200 random 2x2 games x 4 affine transforms ==
+C=0 s=1e+00: n=200 certificate violations=0 max policy_err=2.078e-12 max lower-v=-5.629e-06
+C=1e+09 s=1e+00: n=200 certificate violations=0 max policy_err=3.090e-04 max lower-v=-5.603e-06
+C=1e+09 s=1e-06: n=200 certificate violations=158 max policy_err=4.995e-01 max lower-v=6.694e-07
+C=1e+09 s=1e-07: n=200 certificate violations=12 max policy_err=4.995e-01 max lower-v=5.960e-08
+
+== Sweep 3: 4x4/8x8/16x16, reported bounds vs exact bounds of returned policies ==
+C=0 s=1e+00: n=90 lower overstated>0 in 43, upper understated>0 in 39, max overstate=3.264e-17, max understate=2.804e-17
+C=1e+09 s=1e-06: n=90 lower overstated>0 in 30, upper understated>0 in 45, max overstate=7.054e-08, max understate=1.168e-07
+
+== Minimal reproducer ==
+matrix [[1000000000.0, 999999999.999997], [999999999.999997, 999999999.999998]]
+engine  {'row_policy': [0.26074663098840095, 0.7392533690115993], 'lower_value': 999999999.9999981, 'upper_value': 999999999.9999983, 'duality_gap': 2.384185791015625e-07, 'exact_value': 999999999.9999977, 'lower_minus_exact': 3.504030632250237e-07, 'certificate_valid': False}
+fix     {'row_policy': [0.26643453645372506, 0.7335654635462747], 'lower_value': 999999999.9999973, 'upper_value': 999999999.9999982, 'duality_gap': 3.649504309263171e-08, 'lower_minus_exact': -4.840619636304451e-07, 'upper_minus_exact': 4.6961235277580493e-07, 'certificate_valid': True}
+fix validation C=999999999.99999 s=1e-06: violations 0/200 (engine 158)
+fix validation C=999999999.999999 s=1e-07: violations 0/200 (engine 12)
+
+wrote results.json
